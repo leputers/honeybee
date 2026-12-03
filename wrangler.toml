@@ -27,6 +27,14 @@ head_sampling_rate = 1
 invocation_logs = true
 persist = true
 
+[observability.traces]
+enabled = false
+head_sampling_rate = 1
+persist = true
+
+[observability.issue_detection]
+enabled = false
+
 # 사용량 카운터를 정확하게 하려면 KV를 연결하세요 (README 참고).
 # [[kv_namespaces]]
 # binding = "RL"
