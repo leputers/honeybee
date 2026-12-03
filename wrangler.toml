@@ -1,5 +1,5 @@
 # 대시보드의 Worker 이름과 같아야 해요 (다르면 이 줄을 대시보드 이름으로 바꾸기)
-name = "tangbisil"
+name = "honeybee"
 main = "src/worker.js"
 compatibility_date = "2026-11-01"
 
