@@ -49,6 +49,7 @@ a.case:focus-visible{outline:3px solid var(--honey);outline-offset:3px}
 .chip.soon{background:rgba(255,201,60,.16);color:var(--honey)}
 .go{margin-top:auto;padding-top:10px;font-weight:700;font-size:14.5px;color:var(--honey)}
 .case.locked{opacity:.82}
+.newtag{font-style:normal;font-size:10px;font-weight:800;color:#fff;background:#ff3b30;border-radius:4px;padding:1px 5px;margin-left:4px;vertical-align:1px}
 .case.locked .go{color:var(--sub)}
 footer{margin-top:40px;color:var(--sub);font-size:12.5px;text-align:center}
 @media (max-width:600px){
@@ -102,37 +103,39 @@ footer{margin-top:40px;color:var(--sub);font-size:12.5px;text-align:center}
       </div>
     </a>
 
-    <div class="case locked" aria-disabled="true">
+    <a class="case" href="/chicken/" id="case2">
       <div class="thumb" aria-hidden="true">
         <img src="/img/ep2-teaser.webp" alt="">
         <span class="rec">CAM-01 로비</span>
       </div>
       <div class="body">
-        <span class="no">사건 #2</span>
+        <span class="no">사건 #2 <em class="newtag">NEW</em></span>
         <h3 class="title">새벽 1시, 법카 치킨 30만 원</h3>
         <p class="desc">월요일 아침, 법인카드 내역에 찍힌 수상한 치킨 결제. 용의자 3명 모두 알리바이가 있다. 완벽해 보이는 알리바이를 하나씩 무너뜨려라.</p>
-        <div class="meta"><span class="chip">30~50분</span><span class="chip">난이도 보통</span><span class="chip soon">준비 중</span></div>
-        <span class="go">곧 공개</span>
+        <div class="meta"><span class="chip">30~50분</span><span class="chip">난이도 보통</span><span class="chip st" id="case2-st" hidden></span></div>
+        <span class="go" id="case2-go">수사 시작 →</span>
       </div>
-    </div>
+    </a>
   </div>
 
   <footer>모든 인물과 회사, 사건은 가상이에요. 용의자의 답변은 AI가 즉흥으로 만들어요.</footer>
 </div>
 <script>
-// 사건 #1 진행 상태: 각 사건이 브라우저에 남긴 저장 데이터를 읽어 배지로 보여 준다
+// 사건 진행 상태: 각 사건이 브라우저에 남긴 저장 데이터를 읽어 배지로 보여 준다
 (function(){
-  var S=null; try{ S=JSON.parse(localStorage.getItem('gg_case1_v1')); }catch(e){}
-  if(!S||!S.phase||S.phase==='intro') return;
-  var st=document.getElementById('case1-st'), go=document.getElementById('case1-go');
-  if(S.phase==='play'){ st.textContent='수사 중'; go.textContent='이어서 수사하기 →'; }
-  else if(S.result){
-    var names={perfect:'완벽한 해결',half:'절반의 해결',wrong:'오답',timeout:'시간 초과'};
-    st.textContent=names[S.result.kind]||'수사 종료';
-    if(S.result.kind==='perfect') st.className='chip done';
-    go.textContent='결과 보기 →';
-  } else return;
-  st.hidden=false;
+  var names={perfect:'완벽한 해결',half:'절반의 해결',wrong:'오판',timeout:'시간 초과',fail:'사건 실패'};
+  [['gg_case1_v1','case1'],['gg_case2_v1','case2']].forEach(function(c){
+    var S=null; try{ S=JSON.parse(localStorage.getItem(c[0])); }catch(e){}
+    if(!S||!S.phase||S.phase==='intro') return;
+    var st=document.getElementById(c[1]+'-st'), go=document.getElementById(c[1]+'-go');
+    if(S.phase==='play'){ st.textContent='수사 중'; go.textContent='이어서 수사하기 →'; }
+    else if(S.result){
+      st.textContent=names[S.result.kind]||'수사 종료';
+      if(S.result.kind==='perfect') st.className='chip done';
+      go.textContent='결과 보기 →';
+    } else return;
+    st.hidden=false;
+  });
 })();
 </script>
 </body>
