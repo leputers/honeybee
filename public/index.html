@@ -21,7 +21,14 @@ h1{margin:0;font-size:26px;font-weight:800;letter-spacing:-.02em}
 .tag{margin:2px 0 0;color:var(--sub);font-size:14px}
 .hero{margin:28px 0 8px;background:#fbfaf6;border-radius:22px;overflow:hidden;position:relative}
 .hero img{display:block;width:100%;height:auto}
-.hero figcaption{position:absolute;left:18px;top:14px;color:#3b3a36;font-size:13px;font-weight:700;background:rgba(255,255,255,.85);padding:4px 10px;border-radius:999px}
+.hero figcaption{display:inline-block;margin:14px 0 0 18px;color:#3b3a36;font-size:13px;font-weight:700;background:#efede6;padding:4px 10px;border-radius:999px}
+/* 이름표: 인물 다섯 명의 위치에 맞춘 5칸 (가운데 기준 16%·33%·50%·66%·83%) */
+.people{list-style:none;margin:0;padding:6px 8.9% 20px 8%;display:grid;grid-template-columns:repeat(5,1fr);color:#2b2a27}
+.people li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:0 4px}
+.people b{font-size:14px;font-weight:800;padding:2px 10px;border-radius:999px;background:#fff;border:2px solid var(--c);white-space:nowrap}
+.people .role{font-size:12px;color:#6b6a65;margin-top:3px;white-space:nowrap}
+.people .line{font-size:11.5px;color:#8a8984;line-height:1.4;word-break:keep-all}
+.people .new{font-style:normal;font-size:10px;font-weight:800;color:#fff;background:#ff3b30;border-radius:4px;padding:0 4px;margin-left:2px;vertical-align:1px}
 h2{font-size:15px;color:var(--sub);font-weight:600;margin:36px 0 14px;letter-spacing:.02em}
 .cases{display:grid;gap:16px}
 .case{display:grid;grid-template-columns:200px 1fr;background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;text-decoration:none;transition:transform .15s,border-color .15s}
@@ -49,7 +56,11 @@ footer{margin-top:40px;color:var(--sub);font-size:12.5px;text-align:center}
   h1{font-size:22px}
   .case{grid-template-columns:1fr}
   .thumb{min-height:150px}
-  .hero figcaption{position:static;display:inline-block;margin:0 0 12px 14px}
+  .hero figcaption{margin:12px 0 0 14px}
+  .people{grid-template-columns:1fr 1fr;gap:12px 10px;padding:6px 16px 18px}
+  .people li{align-items:flex-start;text-align:left}
+  .people b{font-size:13px;padding:1px 8px}
+  .people .line{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -65,8 +76,15 @@ footer{margin-top:40px;color:var(--sub);font-size:12.5px;text-align:center}
   </header>
 
   <figure class="hero">
-    <img src="/img/hub-lineup.webp" width="1200" height="655" alt="꿀벌컴퍼니 직원 네 명: 김팀장, 오지훈 과장, 박민재 대리, 한도윤 사원">
     <figcaption>꿀벌컴퍼니 사람들</figcaption>
+    <img src="/img/hub-lineup.webp" width="1400" height="541" alt="꿀벌컴퍼니 직원 다섯 명. 왼쪽부터 김팀장, 오지훈 과장, 최서연 사원, 박민재 대리, 한도윤 사원">
+    <ul class="people">
+      <li style="--x:16.3%;--c:#8e8e93"><b>김팀장</b><span class="role">팀장</span><span class="line">사건이 터지면 조사관을 부른다</span></li>
+      <li style="--x:34.4%;--c:#ff9f0a"><b>오지훈 과장</b><span class="role">영업팀</span><span class="line">넉살 하나로 버티는 영업맨</span></li>
+      <li style="--x:50.1%;--c:#30b15a"><b>최서연 사원</b><span class="role">마케팅팀</span><span class="line">말은 짧게, 일은 확실하게</span></li>
+      <li style="--x:65.6%;--c:#0a84ff"><b>박민재 대리</b><span class="role">개발팀</span><span class="line">늘 피곤한 억울함 담당</span></li>
+      <li style="--x:82.8%;--c:#30b15a"><b>한도윤 사원</b><span class="role">마케팅팀 <em class="new">NEW</em></span><span class="line">눈치 빠른 막내</span></li>
+    </ul>
   </figure>
 
   <h2>사건 목록</h2>
