@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>꿀벌컴퍼니 사건 파일</title>
+<meta name="description" content="사건사고가 끊이지 않는 꿀벌컴퍼니. 임시 조사관이 되어 AI 용의자를 심문하고 사건을 해결하세요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<style>
+/* 허브: 사건 게임과 같은 밤 사무실 남색 + 꿀벌 노랑 포인트 */
+:root{--bg:#0c0d18;--panel:#171932;--line:rgba(255,255,255,.1);--ink:#fff;--sub:rgba(255,255,255,.66);--honey:#ffc93c;--blue:#0a84ff}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{min-height:100vh;background:radial-gradient(120% 70% at 50% 0%,#23264a,var(--bg) 70%);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+a{color:inherit}
+.wrap{max-width:880px;margin:0 auto;padding:40px 20px 56px}
+header{display:flex;align-items:center;gap:14px}
+.logo{width:48px;height:48px;flex:none}
+h1{margin:0;font-size:26px;font-weight:800;letter-spacing:-.02em}
+.tag{margin:2px 0 0;color:var(--sub);font-size:14px}
+.hero{margin:28px 0 8px;background:#fbfaf6;border-radius:22px;overflow:hidden;position:relative}
+.hero img{display:block;width:100%;height:auto}
+.hero figcaption{position:absolute;left:18px;top:14px;color:#3b3a36;font-size:13px;font-weight:700;background:rgba(255,255,255,.85);padding:4px 10px;border-radius:999px}
+h2{font-size:15px;color:var(--sub);font-weight:600;margin:36px 0 14px;letter-spacing:.02em}
+.cases{display:grid;gap:16px}
+.case{display:grid;grid-template-columns:200px 1fr;background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;text-decoration:none;transition:transform .15s,border-color .15s}
+a.case:hover{transform:translateY(-2px);border-color:rgba(255,201,60,.55)}
+a.case:focus-visible{outline:3px solid var(--honey);outline-offset:3px}
+.thumb{position:relative;min-height:170px;background:#1d1f3f;display:grid;place-items:center;overflow:hidden}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.8) brightness(.8)}
+.thumb .rec{position:absolute;left:10px;top:10px;font:600 11px/1 ui-monospace,Menlo,monospace;color:#fff;background:rgba(0,0,0,.45);padding:5px 7px;border-radius:6px}
+.thumb .rec::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#ff3b30;margin-right:6px;vertical-align:0}
+.body{padding:20px 22px;display:flex;flex-direction:column;gap:6px}
+.no{font-size:12px;font-weight:700;color:var(--honey);letter-spacing:.06em}
+.title{font-size:20px;font-weight:800;margin:0;letter-spacing:-.01em}
+.desc{margin:0;color:var(--sub);font-size:14.5px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{font-size:12px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.08);color:var(--sub)}
+.chip.st{background:rgba(10,132,255,.18);color:#8ec5ff}
+.chip.done{background:rgba(52,199,89,.18);color:#8be3a5}
+.chip.soon{background:rgba(255,201,60,.16);color:var(--honey)}
+.go{margin-top:auto;padding-top:10px;font-weight:700;font-size:14.5px;color:var(--honey)}
+.case.locked{opacity:.82}
+.case.locked .go{color:var(--sub)}
+footer{margin-top:40px;color:var(--sub);font-size:12.5px;text-align:center}
+@media (max-width:600px){
+  .wrap{padding:28px 16px 44px}
+  h1{font-size:22px}
+  .case{grid-template-columns:1fr}
+  .thumb{min-height:150px}
+  .hero figcaption{position:static;display:inline-block;margin:0 0 12px 14px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3l18 10.5v21L24 45 6 34.5v-21z" fill="#ffc93c"/><path d="M15 21h18M15 27h18" stroke="#1d1f3f" stroke-width="4" stroke-linecap="round"/><circle cx="24" cy="15" r="3" fill="#1d1f3f"/></svg>
+    <div>
+      <h1>꿀벌컴퍼니 사건 파일</h1>
+      <p class="tag">사건사고가 끊이지 않는 회사. 오늘도 임시 조사관을 찾습니다.</p>
+    </div>
+  </header>
+
+  <figure class="hero">
+    <img src="/img/hub-lineup.webp" width="1200" height="655" alt="꿀벌컴퍼니 직원 네 명: 김팀장, 오지훈 과장, 박민재 대리, 한도윤 사원">
+    <figcaption>꿀벌컴퍼니 사람들</figcaption>
+  </figure>
+
+  <h2>사건 목록</h2>
+  <div class="cases">
+    <a class="case" href="/tangbisil/" id="case1">
+      <div class="thumb" aria-hidden="true">
+        <svg viewBox="0 0 200 140" width="150"><rect x="40" y="30" width="120" height="76" rx="8" fill="#2c2f5a" stroke="#6a6fd1" stroke-width="3"/><rect x="28" y="106" width="144" height="10" rx="5" fill="#6a6fd1"/><text x="100" y="78" font-size="40" text-anchor="middle" fill="#ff9f0a" font-weight="800">?</text></svg>
+      </div>
+      <div class="body">
+        <span class="no">사건 #1</span>
+        <h3 class="title">탕비실 노트북 실종 사건</h3>
+        <p class="desc">신제품 발표 45분 전, 대표의 발표용 노트북이 사라졌다. 용의자 3명을 메신저로 심문하라.</p>
+        <div class="meta"><span class="chip">45분</span><span class="chip">난이도 쉬움</span><span class="chip st" id="case1-st" hidden></span></div>
+        <span class="go" id="case1-go">수사 시작 →</span>
+      </div>
+    </a>
+
+    <div class="case locked" aria-disabled="true">
+      <div class="thumb" aria-hidden="true">
+        <img src="/img/ep2-teaser.webp" alt="">
+        <span class="rec">CAM-01 로비</span>
+      </div>
+      <div class="body">
+        <span class="no">사건 #2</span>
+        <h3 class="title">새벽 1시, 법카 치킨 30만 원</h3>
+        <p class="desc">월요일 아침, 법인카드 내역에 찍힌 수상한 치킨 결제. 용의자 3명 모두 알리바이가 있다. 완벽해 보이는 알리바이를 하나씩 무너뜨려라.</p>
+        <div class="meta"><span class="chip">30~50분</span><span class="chip">난이도 보통</span><span class="chip soon">준비 중</span></div>
+        <span class="go">곧 공개</span>
+      </div>
+    </div>
+  </div>
+
+  <footer>모든 인물과 회사, 사건은 가상이에요. 용의자의 답변은 AI가 즉흥으로 만들어요.</footer>
+</div>
+<script>
+// 사건 #1 진행 상태: 각 사건이 브라우저에 남긴 저장 데이터를 읽어 배지로 보여 준다
+(function(){
+  var S=null; try{ S=JSON.parse(localStorage.getItem('gg_case1_v1')); }catch(e){}
+  if(!S||!S.phase||S.phase==='intro') return;
+  var st=document.getElementById('case1-st'), go=document.getElementById('case1-go');
+  if(S.phase==='play'){ st.textContent='수사 중'; go.textContent='이어서 수사하기 →'; }
+  else if(S.result){
+    var names={perfect:'완벽한 해결',half:'절반의 해결',wrong:'오답',timeout:'시간 초과'};
+    st.textContent=names[S.result.kind]||'수사 종료';
+    if(S.result.kind==='perfect') st.className='chip done';
+    go.textContent='결과 보기 →';
+  } else return;
+  st.hidden=false;
+})();
+</script>
+</body>
+</html>
