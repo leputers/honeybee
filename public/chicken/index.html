@@ -20,6 +20,11 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .phone{width:390px;height:min(844px,calc(100dvh - 24px));padding:11px;border-radius:58px;background:linear-gradient(145deg,#3a3a3f,#141416);box-shadow:0 0 0 2px #55555c,0 30px 80px #000a}
 .screen{position:relative;height:100%;border-radius:47px;overflow:hidden;background:var(--bg)}
+/* 글자 선택·입력 커서는 입력창에서만 */
+.screen{-webkit-user-select:none;user-select:none;caret-color:transparent;cursor:default}
+.screen textarea,.screen input{-webkit-user-select:text;user-select:text;caret-color:auto;cursor:text}
+.screen button{cursor:pointer}
+
 .tohub{display:inline-block;align-self:flex-start;margin-top:14px;font-size:13px;color:rgba(255,255,255,.75);text-decoration:none}.tohub:hover{color:#fff}
 .hublink{position:fixed;left:20px;top:18px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.85);font-size:13px;text-decoration:none;backdrop-filter:blur(8px)}.hublink:hover{background:rgba(255,255,255,.16)}
 @media (max-width:500px){.hublink{display:none}body{display:block}.phone{width:100vw;height:100dvh;padding:0;border-radius:0;box-shadow:none}.screen{border-radius:0}}
@@ -283,7 +288,7 @@ const V={
   sysView(){ const s=SYS[cur().id];
     const items=s.evidence.filter(id=>!EV[id].needs||has(EV[id].needs));
     const hiddenN=s.evidence.length-items.length;
-    return `<div class="appv"><div class="nav">${backBtn('사내 시스템')}</div><div class="lt">${s.icon} ${esc(s.name)}</div>${items.map(id=>{const e=EV[id],got=has(id);return `<div class="rec"><div class="recb">${evArt(e)}</div><div class="recf"><span><b>${esc(e.title)}</b><small>${esc(e.sub)}</small></span><button class="savebtn" data-act="save" data-id="${id}" ${got?'disabled':''}>${got?'저장됨':'증거로 저장'}</button></div></div>`}).join('')}${hiddenN?`<p class="foot">다른 카메라 영상도 있어요. 먼저 찾은 영상을 증거로 저장하면 이어서 볼 수 있어요.</p>`:''}</div>`; },
+    return `<div class="appv"><div class="nav">${backBtn('사내 시스템')}</div><div class="lt">${s.icon} ${esc(s.name)}</div>${items.map(id=>{const e=EV[id],got=has(id);return `<div class="rec"><div class="recb">${evArt(e)}</div><div class="recf"><span><b>${esc(e.title)}</b><small>${esc(e.sub)}</small></span><button class="savebtn" data-act="save" data-id="${id}" ${got?'disabled':''}>${got?'저장됨':'증거로 저장'}</button></div></div>`}).join('')}${hiddenN?`<p class="foot">다른 카메라 영상은 아직 보안팀에서 받는 중이에요.</p>`:''}</div>`; },
   notes(){ return `<div class="appv"><div class="nav">${backBtn('홈')}</div><div class="lt">수사 메모</div><textarea class="memo" id="notes" placeholder="알리바이, 시간, 수상한 점…" aria-label="수사 메모">${esc(S.notes)}</textarea></div>`; },
   stand(){ return `<div class="appv"><div class="nav">${backBtn('홈')}</div><div class="lt">증언대</div><p class="foot" style="margin-top:-6px">증언 문장을 추궁하거나, 모순되는 증거를 들이미세요. 틀리면 김팀장 신뢰도가 깎여요.</p><div class="group">${C.suspects.map(s=>{const st=S.stand[s.id],R=C.stand[s.id].rounds;const label=st.done?(s.id===C.answer.culprit?'💥 알리바이 붕괴':'✅ 확인 완료'):`증언 ${st.round+1}/${R.length}`;return `<button class="row" data-go="standView" data-id="${s.id}">${avatar(s.id)}<span class="t"><b>${esc(s.name)} <small>${esc(s.title)}</small></b><span class="p">${label}</span></span></button>`}).join('')}</div></div>`; },
   standView(){ const k=cur().id, s=SUS[k], D=C.stand[k], st=S.stand[k], R=D.rounds[Math.min(st.round,D.rounds.length-1)];
@@ -308,7 +313,7 @@ function render(scrollTop){
 }
 function renderLayer(){
   const L=$('#layer');
-  if(S.phase==='intro'){ L.innerHTML=`<div class="ov"><div class="art"><svg viewBox="0 0 200 140"><rect x="52" y="22" width="96" height="100" rx="14" fill="#2c2f5a" stroke="#6a6fd1" stroke-width="3"/><rect x="66" y="40" width="68" height="40" rx="8" fill="#ffc93c"/><text x="100" y="67" font-size="18" text-anchor="middle" fill="#1d1f3f" font-weight="800">₩300,000</text><text x="100" y="104" font-size="13" text-anchor="middle" fill="#c7c9ff" font-weight="700">01:05 AM</text></svg></div><span class="tag">사건 파일 #2 · 꿀벌컴퍼니</span><h1>새벽 1시,<br>법카 치킨 30만 원</h1><p>월요일 아침, 법인카드 내역에 찍힌 수상한 치킨 결제. 용의자 3명 모두 알리바이가 있다.</p><ul class="rules"><li>메신저로 탐문하고, 사내 시스템에서 기록을 찾으세요</li><li>맞는 사람에게 맞는 증거를 보여 주면 숨기던 걸 털어놓아요</li><li>증언대에서 알리바이의 모순을 증거로 깨세요. 틀리면 신뢰도가 깎여요</li><li>사진은 확대해서 보세요. 사원증이 단서예요</li></ul><button class="cta" data-act="start">수사 시작</button><p class="small">예상 플레이 시간 30~50분. 탐문 답변은 AI가 즉흥으로 만들어요. 모든 인물과 회사는 가상이에요.</p><a class="tohub" href="/">← 꿀벌컴퍼니 사건 파일</a></div>`; return; }
+  if(S.phase==='intro'){ L.innerHTML=`<div class="ov"><div class="art"><svg viewBox="0 0 200 140"><rect x="36" y="22" width="128" height="100" rx="14" fill="#2c2f5a" stroke="#6a6fd1" stroke-width="3"/><rect x="48" y="40" width="104" height="40" rx="8" fill="#ffc93c"/><text x="100" y="66" font-size="17" text-anchor="middle" fill="#1d1f3f" font-weight="800">300,000원</text><text x="100" y="104" font-size="13" text-anchor="middle" fill="#c7c9ff" font-weight="700">01:05 AM</text></svg></div><span class="tag">사건 파일 #2 · 꿀벌컴퍼니</span><h1>새벽 1시,<br>법카 치킨 30만 원</h1><p>월요일 아침, 법인카드 내역에 찍힌 수상한 치킨 결제. 용의자 3명 모두 알리바이가 있다.</p><ul class="rules"><li>메신저로 탐문하고, 사내 시스템에서 기록을 찾으세요</li><li>맞는 사람에게 맞는 증거를 보여 주면 숨기던 걸 털어놓아요</li><li>증언대에서 알리바이의 모순을 증거로 깨세요. 틀리면 신뢰도가 깎여요</li><li>사진은 확대해서 보세요. 사원증이 단서예요</li></ul><button class="cta" data-act="start">수사 시작</button><p class="small">예상 플레이 시간 30~50분. 탐문 답변은 AI가 즉흥으로 만들어요. 모든 인물과 회사는 가상이에요.</p><a class="tohub" href="/">← 꿀벌컴퍼니 사건 파일</a></div>`; return; }
   if(S.phase==='end'&&S.result){ const r=S.result, E=C.endings[r.kind];
     L.innerHTML=`<div class="ov">${E.img?`<div class="art"><img src="${esc(E.img)}" alt="" style="width:100%;border-radius:18px"></div>`:'<div class="art"></div>'}<span class="tag">${r.kind==='perfect'?'사건 종결':'수사 결과'}</span><h1>${esc(E.title)}</h1><p>${esc(E.text)}</p><div class="res"><div><span>걸린 시간</span><b>${esc(r.used)}</b></div><div><span>남은 신뢰도</span><b>${r.trust}/5</b></div><div><span>모은 증거</span><b>${r.ev}/${TOTAL}</b></div>${r.culprit?`<div><span>보고한 범인</span><b>${esc(SUS[r.culprit]?.name||'-')}</b></div>`:''}</div><button class="cta" data-act="reset">처음부터 다시</button><button class="cta" style="background:#ffffff22;color:#fff;margin-top:10px" data-act="review">대화 다시 보기</button><a class="tohub" href="/">← 꿀벌컴퍼니 사건 파일</a></div>`; return; }
   if(flash){ L.innerHTML=`<div class="flash ${flash.kind}"><div class="burst">${esc(flash.big)}</div><div class="fsub">${esc(flash.sub||'')}</div></div>`; return; }
@@ -347,6 +352,7 @@ function stage(){ if(has('E10')&&has('E8')) return 'all'; if(has('E9')) return '
 /* AI 인물 */
 function fallbackLine(s,turn){
   const F=s.fallback;
+  if(turn.chatReveal) return s.reveals[s.chatReveal.use].fallback;
   if(turn.ev){ if(turn.reveal) return s.reveals[turn.ev].fallback; if(F.nervous[turn.ev]) return F.nervous[turn.ev]; return '그게 저랑 무슨 상관인지 잘 모르겠어요…'; }
   const pool=F.deflect.filter(t=>t!==lastFb[s.id]); const t=pool[Math.floor(Math.random()*pool.length)]||F.deflect[0];
   lastFb[s.id]=t; return t;
@@ -432,7 +438,9 @@ async function sendText(){
   const k=cur().id, ta=$('#msg'), t=(ta?.value||'').trim(); if(!t||busy[k]||S.phase!=='play') return;
   ta.value=''; draft[k]=''; refocus=true; S.th[k].push({from:'me',text:t}); S.sent++; save(); render();
   if(k==='kim'){ busy.kim=true; await sleep(1300); busy.kim=false; await arrive('kim',C.leadHints[stage()]); return; }
-  await ask(SUS[k],{});
+  const s=SUS[k], CR=s.chatReveal, R=CR&&s.reveals[CR.use];
+  if(CR&&R&&!has(R.unlock)&&new RegExp(CR.re).test(t)){ await ask(s,{chatReveal:true}); afterReveal(s,CR.use); return; }
+  await ask(s,{});
 }
 async function present(id){
   const k=cur().id, s=SUS[k]; sheet=null; if(busy[k]||S.phase!=='play') return render();

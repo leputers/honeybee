@@ -23,7 +23,8 @@ export function makePrompt(body) {
   const last = history[history.length - 1];
   if (!last || last.from !== 'me') return { error: 'no_question' };
   const turn = {};
-  if (body.turn && EV_IDS.has(body.turn.ev)) {
+  if (body.turn?.chatReveal && s.chatReveal) turn.chatReveal = true; // 대화로 증명 자료를 요구한 순간
+  else if (body.turn && EV_IDS.has(body.turn.ev)) {
     turn.ev = body.turn.ev;
     turn.reveal = !!body.turn.reveal && !!s.reveals[turn.ev];
   }
